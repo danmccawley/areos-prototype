@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AREOS - Tokenized Real Estate Investment Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #48bb78;
+            --danger: #f56565;
+            --warning: #ed8936;
+            --dark: #1a202c;
+            --gray: #718096;
+            --light-gray: #f7fafc;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .wallet-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .wallet-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 2rem 2rem;
+            min-height: 100vh;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 4rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Properties Grid */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .property-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .property-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--secondary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .property-details {
+            padding: 1.5rem;
+        }
+
+        .property-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .property-location {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .property-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--gray);
+            text-transform: uppercase;
+        }
+
+        .property-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .property-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .invest-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .details-btn {
+            background: var(--light-gray);
+            color: var(--dark);
+        }
+
+        /* Filters */
+        .filters {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .filter-input {
+            padding: 0.75rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .filter-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .filter-select {
+            padding: 0.75rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Dashboard */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .dashboard-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .portfolio-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .portfolio-item:last-child {
+            border-bottom: none;
+        }
+
+        .portfolio-info {
+            flex: 1;
+        }
+
+        .portfolio-name {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .portfolio-details {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .portfolio-value {
+            text-align: right;
+        }
+
+        .portfolio-amount {
+            font-weight: bold;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .portfolio-change {
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        .change-positive {
+            color: var(--secondary);
+        }
+
+        .change-negative {
+            color: var(--danger);
+        }
+
+        /* Prediction Markets */
+        .prediction-markets {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .market-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .market-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .market-card {
+            background: var(--light-gray);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .market-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .market-question {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .market-odds {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .odds-option {
+            flex: 1;
+            text-align: center;
+            padding: 0.5rem;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .odds-label {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-bottom: 0.25rem;
+        }
+
+        .odds-value {
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .odds-yes {
+            color: var(--secondary);
+        }
+
+        .odds-no {
+            color: var(--danger);
+        }
+
+        .market-volume {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--dark);
+        }
+
+        .modal-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.75rem;
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-subtitle {
+            color: var(--gray);
+        }
+
+        .modal-body {
+            margin-bottom: 1.5rem;
+        }
+
+        .investment-summary {
+            background: var(--light-gray);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid white;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+            padding-top: 1rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .summary-label {
+            color: var(--gray);
+        }
+
+        .summary-value {
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .investment-form {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .amount-presets {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .preset-btn {
+            padding: 0.5rem;
+            border: 2px solid var(--light-gray);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .preset-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .preset-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Thermal Funds Section */
+        .thermal-funds {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .thermal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .thermal-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .thermal-subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .thermal-map {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            height: 400px;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+        }
+
+        .map-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .thermal-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .thermal-metric {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--light-gray);
+            border-radius: 10px;
+        }
+
+        .thermal-metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .thermal-metric-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-row {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .market-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .amount-presets {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--light-gray);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Tooltips */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            padding: 0.5rem;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            font-size: 0.85rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Chart Container */
+        .chart-container {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .chart-placeholder {
+            color: var(--gray);
+            text-align: center;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: var(--secondary);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 1rem 0;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="showSection('home')">AREOS</div>
+            <ul class="nav-links">
+                <li><a class="nav-link active" onclick="showSection('home')">Home</a></li>
+                <li><a class="nav-link" onclick="showSection('discover')">Discover</a></li>
+                <li><a class="nav-link" onclick="showSection('dashboard')">Dashboard</a></li>
+                <li><a class="nav-link" onclick="showSection('markets')">Prediction Markets</a></li>
+                <li><a class="nav-link" onclick="showSection('thermal')">Thermal Funds™</a></li>
+                <li><button class="wallet-button" onclick="connectWallet()">Connect Wallet</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Home Section -->
+        <div class="section active" id="home">
+            <div class="hero">
+                <h1>The Robinhood of Real Estate</h1>
+                <p>Invest in institutional-grade tokenized real estate with as little as $100</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="showSection('discover')">Start Investing</button>
+                    <button class="btn btn-secondary" onclick="showSection('thermal')">Learn About Thermal Funds™</button>
+                </div>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-value">$247M+</div>
+                    <div class="stat-label">Total Value Locked</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">1,247</div>
+                    <div class="stat-label">Active Properties</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">12.4%</div>
+                    <div class="stat-label">Average APY</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">23,456</div>
+                    <div class="stat-label">Active Investors</div>
+                </div>
+            </div>
+
+            <div class="properties-grid">
+                <div class="property-card" onclick="showInvestmentModal('Miami Luxury Apartments')">
+                    <div class="property-image">
+                        <span class="property-badge">New Listing</span>
+                    </div>
+                    <div class="property-details">
+                        <div class="property-title">Miami Luxury Apartments</div>
+                        <div class="property-location">
+                            📍 Miami, FL
+                        </div>
+                        <div class="property-metrics">
+                            <div class="metric">
+                                <div class="metric-value">14.2%</div>
+                                <div class="metric-label">APY</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">$100</div>
+                                <div class="metric-label">Min</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">73%</div>
+                                <div class="metric-label">Funded</div>
+                            </div>
+                        </div>
+                        <div class="property-actions">
+                            <button class="property-btn invest-btn">Quick Invest</button>
+                            <button class="property-btn details-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="property-card" onclick="showInvestmentModal('Austin Tech Campus')">
+                    <div class="property-image">
+                        <span class="property-badge">Hot Deal 🔥</span>
+                    </div>
+                    <div class="property-details">
+                        <div class="property-title">Austin Tech Campus</div>
+                        <div class="property-location">
+                            📍 Austin, TX
+                        </div>
+                        <div class="property-metrics">
+                            <div class="metric">
+                                <div class="metric-value">11.8%</div>
+                                <div class="metric-label">APY</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">$250</div>
+                                <div class="metric-label">Min</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">89%</div>
+                                <div class="metric-label">Funded</div>
+                            </div>
+                        </div>
+                        <div class="property-actions">
+                            <button class="property-btn invest-btn">Quick Invest</button>
+                            <button class="property-btn details-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="property-card" onclick="showInvestmentModal('NYC Office Tower')">
+                    <div class="property-image">
+                        <span class="property-badge">Premium</span>
+                    </div>
+                    <div class="property-details">
+                        <div class="property-title">NYC Office Tower</div>
+                        <div class="property-location">
+                            📍 New York, NY
+                        </div>
+                        <div class="property-metrics">
+                            <div class="metric">
+                                <div class="metric-value">9.5%</div>
+                                <div class="metric-label">APY</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">$500</div>
+                                <div class="metric-label">Min</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">42%</div>
+                                <div class="metric-label">Funded</div>
+                            </div>
+                        </div>
+                        <div class="property-actions">
+                            <button class="property-btn invest-btn">Quick Invest</button>
+                            <button class="property-btn details-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Discover Section -->
+        <div class="section" id="discover">
+            <div class="filters">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label class="filter-label">Property Type</label>
+                        <select class="filter-select">
+                            <option>All Properties</option>
+                            <option>Residential</option>
+                            <option>Commercial</option>
+                            <option>Mixed-Use</option>
+                            <option>Industrial</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Location</label>
+                        <select class="filter-select">
+                            <option>All Locations</option>
+                            <option>Miami, FL</option>
+                            <option>Austin, TX</option>
+                            <option>New York, NY</option>
+                            <option>Los Angeles, CA</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Min Investment</label>
+                        <select class="filter-select">
+                            <option>Any Amount</option>
+                            <option>$100+</option>
+                            <option>$500+</option>
+                            <option>$1,000+</option>
+                            <option>$5,000+</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Target APY</label>
+                        <select class="filter-select">
+                            <option>Any Return</option>
+                            <option>8%+</option>
+                            <option>10%+</option>
+                            <option>12%+</option>
+                            <option>15%+</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="properties-grid">
+                <!-- Additional properties -->
+                <div class="property-card" onclick="showInvestmentModal('Denver Retail Complex')">
+                    <div class="property-image">
+                        <span class="property-badge">Fully Funded</span>
+                    </div>
+                    <div class="property-details">
+                        <div class="property-title">Denver Retail Complex</div>
+                        <div class="property-location">
+                            📍 Denver, CO
+                        </div>
+                        <div class="property-metrics">
+                            <div class="metric">
+                                <div class="metric-value">10.5%</div>
+                                <div class="metric-label">APY</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">$150</div>
+                                <div class="metric-label">Min</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">100%</div>
+                                <div class="metric-label">Funded</div>
+                            </div>
+                        </div>
+                        <div class="property-actions">
+                            <button class="property-btn invest-btn">Join Waitlist</button>
+                            <button class="property-btn details-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="property-card" onclick="showInvestmentModal('Seattle Mixed-Use')">
+                    <div class="property-image">
+                        <span class="property-badge">Coming Soon</span>
+                    </div>
+                    <div class="property-details">
+                        <div class="property-title">Seattle Mixed-Use Development</div>
+                        <div class="property-location">
+                            📍 Seattle, WA
+                        </div>
+                        <div class="property-metrics">
+                            <div class="metric">
+                                <div class="metric-value">13.1%</div>
+                                <div class="metric-label">APY</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">$200</div>
+                                <div class="metric-label">Min</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">0%</div>
+                                <div class="metric-label">Funded</div>
+                            </div>
+                        </div>
+                        <div class="property-actions">
+                            <button class="property-btn invest-btn">Get Notified</button>
+                            <button class="property-btn details-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="property-card" onclick="showInvestmentModal('Chicago Industrial')">
+                    <div class="property-image">
+                        <span class="property-badge">Limited Spots</span>
+                    </div>
+                    <div class="property-details">
+                        <div class="property-title">Chicago Industrial Park</div>
+                        <div class="property-location">
+                            📍 Chicago, IL
+                        </div>
+                        <div class="property-metrics">
+                            <div class="metric">
+                                <div class="metric-value">8.9%</div>
+                                <div class="metric-label">APY</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">$1000</div>
+                                <div class="metric-label">Min</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">94%</div>
+                                <div class="metric-label">Funded</div>
+                            </div>
+                        </div>
+                        <div class="property-actions">
+                            <button class="property-btn invest-btn">Quick Invest</button>
+                            <button class="property-btn details-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div class="section" id="dashboard">
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-value">$24,563</div>
+                    <div class="stat-label">Portfolio Value</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">+$2,847</div>
+                    <div class="stat-label">Total Returns</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">11.6%</div>
+                    <div class="stat-label">Portfolio APY</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">7</div>
+                    <div class="stat-label">Active Investments</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>📊 Portfolio Holdings</h3>
+                    <div class="portfolio-item">
+                        <div class="portfolio-info">
+                            <div class="portfolio-name">Miami Luxury Apartments</div>
+                            <div class="portfolio-details">250 tokens • $100 each</div>
+                        </div>
+                        <div class="portfolio-value">
+                            <div class="portfolio-amount">$5,125</div>
+                            <div class="portfolio-change change-positive">+12.3%</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-info">
+                            <div class="portfolio-name">Austin Tech Campus</div>
+                            <div class="portfolio-details">100 tokens • $250 each</div>
+                        </div>
+                        <div class="portfolio-value">
+                            <div class="portfolio-amount">$3,750</div>
+                            <div class="portfolio-change change-positive">+8.7%</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-info">
+                            <div class="portfolio-name">NYC Office Tower</div>
+                            <div class="portfolio-details">50 tokens • $500 each</div>
+                        </div>
+                        <div class="portfolio-value">
+                            <div class="portfolio-amount">$2,250</div>
+                            <div class="portfolio-change change-negative">-2.1%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>💰 Recent Distributions</h3>
+                    <div class="portfolio-item">
+                        <div class="portfolio-info">
+                            <div class="portfolio-name">Q4 2024 Distribution</div>
+                            <div class="portfolio-details">Miami Luxury Apartments</div>
+                        </div>
+                        <div class="portfolio-value">
+                            <div class="portfolio-amount">$347</div>
+                            <div class="portfolio-change">Oct 15</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-info">
+                            <div class="portfolio-name">Monthly Rental Income</div>
+                            <div class="portfolio-details">Austin Tech Campus</div>
+                        </div>
+                        <div class="portfolio-value">
+                            <div class="portfolio-amount">$125</div>
+                            <div class="portfolio-change">Oct 1</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-info">
+                            <div class="portfolio-name">Q3 2024 Distribution</div>
+                            <div class="portfolio-details">NYC Office Tower</div>
+                        </div>
+                        <div class="portfolio-value">
+                            <div class="portfolio-amount">$89</div>
+                            <div class="portfolio-change">Sep 30</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>📈 Performance Metrics</h3>
+                    <div class="portfolio-item">
+                        <div class="portfolio-info">
+                            <div class="portfolio-name">30-Day Return</div>
+                        </div>
+                        <div class="portfolio-value">
+                            <div class="portfolio-change change-positive">+3.2%</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-info">
+                            <div class="portfolio-name">90-Day Return</div>
+                        </div>
+                        <div class="portfolio-value">
+                            <div class="portfolio-change change-positive">+7.8%</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-info">
+                            <div class="portfolio-name">YTD Return</div>
+                        </div>
+                        <div class="portfolio-value">
+                            <div class="portfolio-change change-positive">+11.6%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-placeholder">
+                    <h3>Portfolio Performance Chart</h3>
+                    <p>📈 Interactive chart would display here showing portfolio value over time</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prediction Markets Section -->
+        <div class="section" id="markets">
+            <div class="prediction-markets">
+                <div class="market-header">
+                    <h2 class="market-title">🎯 Prediction Markets</h2>
+                    <button class="btn btn-primary">Create Market</button>
+                </div>
+
+                <div class="market-grid">
+                    <div class="market-card" onclick="showMarketModal()">
+                        <div class="market-question">
+                            Will Miami Luxury Apartments achieve 14% APY by Q2 2025?
+                        </div>
+                        <div class="market-odds">
+                            <div class="odds-option">
+                                <div class="odds-label">YES</div>
+                                <div class="odds-value odds-yes">73%</div>
+                            </div>
+                            <div class="odds-option">
+                                <div class="odds-label">NO</div>
+                                <div class="odds-value odds-no">27%</div>
+                            </div>
+                        </div>
+                        <div class="market-volume">
+                            <span>Volume: $45,230</span>
+                            <span>Traders: 156</span>
+                        </div>
+                    </div>
+
+                    <div class="market-card" onclick="showMarketModal()">
+                        <div class="market-question">
+                            Will Austin Tech Campus be 100% leased by January 2025?
+                        </div>
+                        <div class="market-odds">
+                            <div class="odds-option">
+                                <div class="odds-label">YES</div>
+                                <div class="odds-value odds-yes">81%</div>
+                            </div>
+                            <div class="odds-option">
+                                <div class="odds-label">NO</div>
+                                <div class="odds-value odds-no">19%</div>
+                            </div>
+                        </div>
+                        <div class="market-volume">
+                            <span>Volume: $32,100</span>
+                            <span>Traders: 98</span>
+                        </div>
+                    </div>
+
+                    <div class="market-card" onclick="showMarketModal()">
+                        <div class="market-question">
+                            Will NYC Office Tower refinance at better terms in 2025?
+                        </div>
+                        <div class="market-odds">
+                            <div class="odds-option">
+                                <div class="odds-label">YES</div>
+                                <div class="odds-value odds-yes">42%</div>
+                            </div>
+                            <div class="odds-option">
+                                <div class="odds-label">NO</div>
+                                <div class="odds-value odds-no">58%</div>
+                            </div>
+                        </div>
+                        <div class="market-volume">
+                            <span>Volume: $18,900</span>
+                            <span>Traders: 67</span>
+                        </div>
+                    </div>
+
+                    <div class="market-card" onclick="showMarketModal()">
+                        <div class="market-question">
+                            Will Denver Retail Complex distribute >$500k in 2025?
+                        </div>
+                        <div class="market-odds">
+                            <div class="odds-option">
+                                <div class="odds-label">YES</div>
+                                <div class="odds-value odds-yes">65%</div>
+                            </div>
+                            <div class="odds-option">
+                                <div class="odds-label">NO</div>
+                                <div class="odds-value odds-no">35%</div>
+                            </div>
+                        </div>
+                        <div class="market-volume">
+                            <span>Volume: $27,450</span>
+                            <span>Traders: 89</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>🏆 Top Predictors</h3>
+                <div class="portfolio-item">
+                    <div class="portfolio-info">
+                        <div class="portfolio-name">0x742d...39f8</div>
+                        <div class="portfolio-details">87.3% accuracy • 145 predictions</div>
+                    </div>
+                    <div class="portfolio-value">
+                        <div class="portfolio-amount">+$12,450</div>
+                        <div class="portfolio-change change-positive">Earnings</div>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-info">
+                        <div class="portfolio-name">PropertyWhale.eth</div>
+                        <div class="portfolio-details">82.1% accuracy • 98 predictions</div>
+                    </div>
+                    <div class="portfolio-value">
+                        <div class="portfolio-amount">+$8,320</div>
+                        <div class="portfolio-change change-positive">Earnings</div>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-info">
+                        <div class="portfolio-name">REITmaster.eth</div>
+                        <div class="portfolio-details">79.5% accuracy • 203 predictions</div>
+                    </div>
+                    <div class="portfolio-value">
+                        <div class="portfolio-amount">+$7,890</div>
+                        <div class="portfolio-change change-positive">Earnings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thermal Funds Section -->
+        <div class="section" id="thermal">
+            <div class="thermal-funds">
+                <div class="thermal-header">
+                    <h2 class="thermal-title">Thermal Funds™</h2>
+                    <p class="thermal-subtitle">AI-Powered Geographic Diversification</p>
+                </div>
+
+                <div class="thermal-map">
+                    <div class="map-overlay">
+                        <h3>Interactive Heat Map</h3>
+                        <p>Visualizing optimal geographic diversification across 50+ markets</p>
+                    </div>
+                </div>
+
+                <div class="thermal-metrics">
+                    <div class="thermal-metric">
+                        <div class="thermal-metric-value">87%</div>
+                        <div class="thermal-metric-label">Risk Reduction</div>
+                    </div>
+                    <div class="thermal-metric">
+                        <div class="thermal-metric-value">12.8%</div>
+                        <div class="thermal-metric-label">Target APY</div>
+                    </div>
+                    <div class="thermal-metric">
+                        <div class="thermal-metric-value">23</div>
+                        <div class="thermal-metric-label">Markets Covered</div>
+                    </div>
+                    <div class="thermal-metric">
+                        <div class="thermal-metric-value">$100</div>
+                        <div class="thermal-metric-label">Minimum Investment</div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="showThermalModal()">Invest in Thermal Fund</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Investment Modal -->
+    <div class="modal" id="investmentModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('investmentModal')">×</button>
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalPropertyName">Property Investment</h2>
+                <p class="modal-subtitle">Complete your investment in minutes</p>
+            </div>
+
+            <div class="modal-body">
+                <div class="investment-summary">
+                    <div class="summary-row">
+                        <span class="summary-label">Property Type</span>
+                        <span class="summary-value">Luxury Apartments</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Expected APY</span>
+                        <span class="summary-value">14.2%</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Minimum Investment</span>
+                        <span class="summary-value">$100</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Available Tokens</span>
+                        <span class="summary-value">2,745 / 10,000</span>
+                    </div>
+                </div>
+
+                <div class="investment-form">
+                    <div class="form-group">
+                        <label class="form-label">Investment Amount</label>
+                        <input type="number" class="form-input" id="investmentAmount" placeholder="Enter amount in USD" min="100" step="100">
+                        <div class="amount-presets">
+                            <button class="preset-btn" onclick="setAmount(100)">$100</button>
+                            <button class="preset-btn" onclick="setAmount(500)">$500</button>
+                            <button class="preset-btn" onclick="setAmount(1000)">$1,000</button>
+                            <button class="preset-btn" onclick="setAmount(5000)">$5,000</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Payment Method</label>
+                        <select class="form-input">
+                            <option>USDC (Polygon)</option>
+                            <option>USDT (Ethereum)</option>
+                            <option>Credit Card (via Stripe)</option>
+                            <option>Bank Transfer (ACH)</option>
+                        </select>
+                    </div>
+
+                    <div class="investment-summary">
+                        <div class="summary-row">
+                            <span class="summary-label">Investment Amount</span>
+                            <span class="summary-value" id="summaryAmount">$0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Platform Fee (2.5%)</span>
+                            <span class="summary-value" id="summaryFee">$0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Total</span>
+                            <span class="summary-value" id="summaryTotal">$0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%;" onclick="processInvestment()">Complete Investment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Market Modal -->
+    <div class="modal" id="marketModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('marketModal')">×</button>
+            <div class="modal-header">
+                <h2 class="modal-title">Place Prediction</h2>
+                <p class="modal-subtitle">Will Miami Luxury Apartments achieve 14% APY by Q2 2025?</p>
+            </div>
+
+            <div class="modal-body">
+                <div class="market-odds" style="margin-bottom: 2rem;">
+                    <div class="odds-option">
+                        <div class="odds-label">Current YES</div>
+                        <div class="odds-value odds-yes">73%</div>
+                    </div>
+                    <div class="odds-option">
+                        <div class="odds-label">Current NO</div>
+                        <div class="odds-value odds-no">27%</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Your Prediction</label>
+                    <select class="form-input">
+                        <option>YES - Will achieve 14% APY</option>
+                        <option>NO - Will not achieve 14% APY</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Stake Amount</label>
+                    <input type="number" class="form-input" placeholder="Enter amount in USD" min="10" step="10">
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%;" onclick="placePrediction()">Place Prediction</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thermal Modal -->
+    <div class="modal" id="thermalModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('thermalModal')">×</button>
+            <div class="modal-header">
+                <h2 class="modal-title">Invest in Thermal Fund™</h2>
+                <p class="modal-subtitle">Automated geographic diversification powered by AI</p>
+            </div>
+
+            <div class="modal-body">
+                <div class="investment-summary">
+                    <div class="summary-row">
+                        <span class="summary-label">Fund Strategy</span>
+                        <span class="summary-value">Geographic Diversification</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Properties in Fund</span>
+                        <span class="summary-value">127 across 23 markets</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Target APY</span>
+                        <span class="summary-value">12.8%</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Risk Score</span>
+                        <span class="summary-value">Low-Medium</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Investment Amount</label>
+                    <input type="number" class="form-input" placeholder="Enter amount in USD" min="100" step="100">
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%;" onclick="investInThermal()">Complete Investment</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let walletConnected = false;
+        let currentSection = 'home';
+
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            currentSection = sectionId;
+
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Wallet connection
+        function connectWallet() {
+            const button = document.querySelector('.wallet-button');
+            
+            if (!walletConnected) {
+                // Simulate wallet connection
+                button.innerHTML = '<span class="loading"></span> Connecting...';
+                
+                setTimeout(() => {
+                    walletConnected = true;
+                    button.innerHTML = '0x742d...39f8';
+                    showNotification('Wallet connected successfully!');
+                }, 1500);
+            } else {
+                // Disconnect wallet
+                walletConnected = false;
+                button.innerHTML = 'Connect Wallet';
+                showNotification('Wallet disconnected');
+            }
+        }
+
+        // Investment modal
+        function showInvestmentModal(propertyName) {
+            document.getElementById('modalPropertyName').textContent = propertyName;
+            document.getElementById('investmentModal').classList.add('active');
+        }
+
+        // Market modal
+        function showMarketModal() {
+            document.getElementById('marketModal').classList.add('active');
+        }
+
+        // Thermal modal
+        function showThermalModal() {
+            document.getElementById('thermalModal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Set investment amount
+        function setAmount(amount) {
+            document.getElementById('investmentAmount').value = amount;
+            updateSummary();
+            
+            // Update button states
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Update investment summary
+        function updateSummary() {
+            const amount = parseFloat(document.getElementById('investmentAmount').value) || 0;
+            const fee = amount * 0.025;
+            const total = amount + fee;
+
+            document.getElementById('summaryAmount').textContent = `$${amount.toFixed(2)}`;
+            document.getElementById('summaryFee').textContent = `$${fee.toFixed(2)}`;
+            document.getElementById('summaryTotal').textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Process investment
+        function processInvestment() {
+            if (!walletConnected) {
+                alert('Please connect your wallet first');
+                closeModal('investmentModal');
+                return;
+            }
+
+            const amount = document.getElementById('investmentAmount').value;
+            if (!amount || amount < 100) {
+                alert('Minimum investment is $100');
+                return;
+            }
+
+            // Simulate processing
+            event.target.innerHTML = '<span class="loading"></span> Processing...';
+            event.target.disabled = true;
+
+            setTimeout(() => {
+                closeModal('investmentModal');
+                showNotification(`Successfully invested $${amount}!`);
+                event.target.innerHTML = 'Complete Investment';
+                event.target.disabled = false;
+            }, 2000);
+        }
+
+        // Place prediction
+        function placePrediction() {
+            if (!walletConnected) {
+                alert('Please connect your wallet first');
+                closeModal('marketModal');
+                return;
+            }
+
+            // Simulate processing
+            event.target.innerHTML = '<span class="loading"></span> Placing bet...';
+            event.target.disabled = true;
+
+            setTimeout(() => {
+                closeModal('marketModal');
+                showNotification('Prediction placed successfully!');
+                event.target.innerHTML = 'Place Prediction';
+                event.target.disabled = false;
+            }, 1500);
+        }
+
+        // Invest in thermal fund
+        function investInThermal() {
+            if (!walletConnected) {
+                alert('Please connect your wallet first');
+                closeModal('thermalModal');
+                return;
+            }
+
+            // Simulate processing
+            event.target.innerHTML = '<span class="loading"></span> Processing...';
+            event.target.disabled = true;
+
+            setTimeout(() => {
+                closeModal('thermalModal');
+                showNotification('Successfully invested in Thermal Fund!');
+                event.target.innerHTML = 'Complete Investment';
+                event.target.disabled = false;
+            }, 2000);
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'success-message';
+            notification.textContent = message;
+            notification.style.position = 'fixed';
+            notification.style.top = '100px';
+            notification.style.right = '20px';
+            notification.style.zIndex = '3000';
+            
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Listen for investment amount changes
+        document.addEventListener('DOMContentLoaded', function() {
+            const investmentInput = document.getElementById('investmentAmount');
+            if (investmentInput) {
+                investmentInput.addEventListener('input', updateSummary);
+            }
+
+            // Add scroll effect to navbar
+            window.addEventListener('scroll', function() {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
+                } else {
+                    navbar.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+                }
+            });
+
+            // Close modals on outside click
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        modal.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // Simulate real-time updates
+        setInterval(() => {
+            // Update stats randomly
+            const statValues = document.querySelectorAll('.stat-value');
+            if (currentSection === 'home' && statValues.length > 0) {
+                // Randomly update TVL
+                const tvl = statValues[0];
+                const currentTVL = parseFloat(tvl.textContent.replace(/[\$,M+]/g, ''));
+                const newTVL = (currentTVL + (Math.random() * 0.5 - 0.25)).toFixed(1);
+                tvl.textContent = `$${newTVL}M+`;
+            }
+        }, 5000);
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

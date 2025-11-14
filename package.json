@@ -1,0 +1,38 @@
+{
+  "name": "areos-prototype",
+  "version": "1.0.0",
+  "description": "AREOS - Tokenized Real Estate Investment Platform Prototype",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 8080 -o",
+    "serve": "npx live-server --port=8080",
+    "dev": "npx browser-sync start --server --files '*.html, *.css, *.js'",
+    "deploy": "gh-pages -d ."
+  },
+  "keywords": [
+    "real-estate",
+    "tokenization",
+    "blockchain",
+    "investment",
+    "web3",
+    "defi",
+    "proptech",
+    "fintech"
+  ],
+  "author": "Dan",
+  "license": "MIT",
+  "devDependencies": {
+    "browser-sync": "^2.29.3",
+    "gh-pages": "^6.0.0",
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/areos-prototype.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/areos-prototype/issues"
+  },
+  "homepage": "https://yourusername.github.io/areos-prototype"
+}
